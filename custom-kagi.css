@@ -1,0 +1,44 @@
+:root {
+  --search-form-height: 71px;
+  --top-link-height: 47px;
+  --search-controls-height: 60px;
+}
+
+@media screen and (min-width: 1024px) {
+  div.app-content,
+  main.center-content-box {
+    max-width: 100%;
+  }
+
+  div.app-content-box {
+    padding: 0 2rem;
+  }
+
+  div.app-box-center {
+    min-height: unset;
+  }
+
+  div[class$="main-search-results"] {
+    height: calc(
+      100vh -
+        calc(
+          var(--search-form-height) + var(--top-link-height) +
+            var(--search-controls-height)
+        )
+    );
+    overflow: scroll;
+  }
+
+  div.footer-search-results {
+    margin-top: 1.75rem;
+  }
+
+  div.right-content-box {
+    margin-left: 2rem;
+    padding: 0;
+    /* removing spacing for right content box if there are no children */
+    &:not(:has(> div[class$="provider-content"] > *)) {
+      margin-left: 0;
+    }
+  }
+}
